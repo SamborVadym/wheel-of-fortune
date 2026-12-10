@@ -9,9 +9,6 @@ export const createId = (): string =>
 
 export const createSection = (name: string): WheelSection => ({ id: createId(), name: name.trim() })
 
-/** First visit starts with an empty wheel: the user sets it up on the settings screen. */
-export const DEFAULT_SECTIONS: WheelSection[] = []
-
 /** Returns an error message, or null when the name can be added. */
 export const validateSectionName = (rawName: string, sections: WheelSection[]): string | null => {
   const name = rawName.trim()

@@ -37,7 +37,7 @@ describe('SettingsScreen', () => {
   it('passes add and remove through', async () => {
     const { onAdd, onRemove } = renderSettings()
     await userEvent.type(screen.getByLabelText(/new wheel section/i), 'Tacos{Enter}')
-    await userEvent.click(screen.getByRole('button', { name: 'Remove Sushi' }))
+    await userEvent.click(screen.getByRole('button', { name: 'Remove Coffee' }))
     expect(onAdd).toHaveBeenCalledWith('Tacos')
     expect(onRemove).toHaveBeenCalledWith('2')
   })

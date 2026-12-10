@@ -13,21 +13,21 @@ describe('SectionList', () => {
 
   it('shows an empty state', () => {
     render(<SectionList sections={[]} disabled={false} onRemove={jest.fn()} />)
-    expect(screen.getByText(/the wheel is empty/i)).toBeInTheDocument()
+    expect(screen.getByText(/please set up sections/i)).toBeInTheDocument()
     expect(screen.queryByRole('list')).not.toBeInTheDocument()
   })
 
   it('calls onRemove with the id', async () => {
     const onRemove = jest.fn<(id: string) => void>()
     render(<SectionList sections={SECTIONS} disabled={false} onRemove={onRemove} />)
-    await userEvent.click(screen.getByRole('button', { name: 'Remove Sushi' }))
+    await userEvent.click(screen.getByRole('button', { name: 'Remove Coffee' }))
     expect(onRemove).toHaveBeenCalledWith('2')
   })
 
   it('disables removing', async () => {
     const onRemove = jest.fn<(id: string) => void>()
     render(<SectionList sections={SECTIONS} disabled onRemove={onRemove} />)
-    const button = screen.getByRole('button', { name: 'Remove Pizza' })
+    const button = screen.getByRole('button', { name: 'Remove Tea' })
     expect(button).toBeDisabled()
     await userEvent.click(button)
     expect(onRemove).not.toHaveBeenCalled()

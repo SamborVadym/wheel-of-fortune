@@ -10,7 +10,7 @@ export const SectionList = ({ sections, disabled, onRemove }: SectionListProps) 
   <section className="section-list" aria-labelledby="section-list-title">
     <h2 id="section-list-title">Sections ({sections.length})</h2>
     {sections.length === 0 ? (
-      <p className="muted">The wheel is empty.</p>
+      <p className="empty-state">Please set up sections for your wheel.</p>
     ) : (
       <ul>
         {sections.map((section) => (

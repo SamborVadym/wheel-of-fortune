@@ -40,7 +40,7 @@ describe('AddSectionForm', () => {
 
   it('does not submit an invalid value with Enter', () => {
     const { onAdd, input } = setup()
-    fireEvent.change(input, { target: { value: 'Pizza' } })
+    fireEvent.change(input, { target: { value: 'Tea' } })
     fireEvent.submit(input.closest('form')!)
     expect(onAdd).not.toHaveBeenCalled()
   })

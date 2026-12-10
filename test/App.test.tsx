@@ -5,7 +5,7 @@ import { App } from '../src/App'
 import { SPIN_DURATION_MS } from '../src/hooks/useSpin'
 
 const STORAGE_KEY = 'wheel-of-fortune.sections'
-const NAMES = ['Pizza', 'Sushi', 'Burgers']
+const NAMES = ['Tea', 'Coffee', 'Juice']
 
 const saveSections = (names: string[]) => {
   localStorage.setItem(STORAGE_KEY, JSON.stringify(names.map((name, index) => ({ id: String(index), name }))))
@@ -14,7 +14,7 @@ const saveSections = (names: string[]) => {
 const getInput = () => screen.getByLabelText(/new wheel section/i)
 const getContinueButton = () => screen.getByRole('button', { name: /go to the wheel/i })
 
-const openWheelWithDefaults = () => {
+const openWheelWithThreeSections = () => {
   saveSections(NAMES)
   render(<App />)
   fireEvent.click(getContinueButton())
@@ -37,24 +37,35 @@ describe('App', () => {
     it('starts on an empty settings screen with the continue button locked', () => {
       render(<App />)
       expect(screen.getByRole('heading', { name: /set up your wheel/i })).toBeInTheDocument()
-      expect(screen.getByText(/the wheel is empty/i)).toBeInTheDocument()
+      expect(screen.getByText(/please set up sections/i)).toBeInTheDocument()
       expect(getContinueButton()).toBeDisabled()
       expect(screen.getByRole('status')).toHaveTextContent(/add 3 more sections/i)
+    })
+
+    it('ignores the old default sections from a previous version', () => {
+      localStorage.setItem(
+        STORAGE_KEY,
+        JSON.stringify(['Pizza', 'Sushi', 'Burgers'].map((name) => ({ id: name, name }))),
+      )
+      render(<App />)
+      expect(screen.getByText(/please set up sections/i)).toBeInTheDocument()
+      expect(getContinueButton()).toBeDisabled()
+      expect(JSON.parse(localStorage.getItem(STORAGE_KEY) ?? 'null')).toEqual([])
     })
 
     it('unlocks the wheel at 3 sections', async () => {
       const user = userEvent.setup()
       render(<App />)
 
-      await user.type(getInput(), 'Pizza{Enter}')
-      await user.type(getInput(), '  Sushi  {Enter}')
+      await user.type(getInput(), 'Tea{Enter}')
+      await user.type(getInput(), '  Coffee  {Enter}')
       expect(getContinueButton()).toBeDisabled()
       expect(screen.getByRole('status')).toHaveTextContent(/add 1 more section/i)
 
-      await user.type(getInput(), 'Burgers{Enter}')
+      await user.type(getInput(), 'Juice{Enter}')
       expect(getContinueButton()).toBeEnabled()
       expect(screen.queryByRole('status')).not.toBeInTheDocument()
-      expect(screen.getByText('Sushi')).toBeInTheDocument()
+      expect(screen.getByText('Coffee')).toBeInTheDocument()
     })
 
     it('rejects whitespace and duplicates', async () => {
@@ -67,7 +78,7 @@ describe('App', () => {
       expect(addButton).toBeDisabled()
 
       await user.clear(getInput())
-      await user.type(getInput(), 'pizza')
+      await user.type(getInput(), 'tea')
       expect(addButton).toBeDisabled()
       expect(screen.getByRole('alert')).toHaveTextContent(/already/i)
     })
@@ -84,14 +95,14 @@ describe('App', () => {
 
   describe('wheel screen', () => {
     it('shows the wheel after continuing', () => {
-      openWheelWithDefaults()
+      openWheelWithThreeSections()
       expect(screen.getByRole('img', { name: /wheel with 3 sections/i })).toBeInTheDocument()
       expect(screen.queryByRole('heading', { name: /set up your wheel/i })).not.toBeInTheDocument()
     })
 
     it('locks the buttons while spinning and announces a winner from the list', async () => {
       jest.useFakeTimers()
-      openWheelWithDefaults()
+      openWheelWithThreeSections()
 
       fireEvent.click(screen.getByRole('button', { name: /spin the wheel/i }))
       expect(screen.getByRole('button', { name: /spinning/i })).toBeDisabled()
@@ -109,7 +120,7 @@ describe('App', () => {
 
     it('switches to settings, changes the sections and comes back', async () => {
       const user = userEvent.setup()
-      openWheelWithDefaults()
+      openWheelWithThreeSections()
 
       await user.click(screen.getByRole('button', { name: /switch to settings/i }))
       expect(screen.getByRole('heading', { name: /set up your wheel/i })).toBeInTheDocument()
@@ -122,10 +133,10 @@ describe('App', () => {
 
     it('cannot go back to the wheel after dropping below 3 sections', async () => {
       const user = userEvent.setup()
-      openWheelWithDefaults()
+      openWheelWithThreeSections()
 
       await user.click(screen.getByRole('button', { name: /switch to settings/i }))
-      await user.click(screen.getByRole('button', { name: 'Remove Pizza' }))
+      await user.click(screen.getByRole('button', { name: 'Remove Tea' }))
 
       expect(getContinueButton()).toBeDisabled()
       expect(screen.getByRole('status')).toHaveTextContent(/add 1 more section/i)
