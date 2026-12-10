@@ -1,5 +1,7 @@
 # Wheel of Fortune
 
+**Live demo:** https://samborvadym.github.io/wheel-of-fortune/
+
 A small React app: add your own options, spin the wheel, and share the result.
 
 - Fair spin: the winner is picked with `crypto.getRandomValues`, then the wheel is animated onto it.
@@ -18,7 +20,7 @@ Requires Node.js 20.19+ or 22.12+.
 
 ```bash
 npm install
-npm run dev        # http://localhost:3000
+npm run dev        # http://localhost:3000/wheel-of-fortune/
 ```
 
 ## Scripts
@@ -49,6 +51,10 @@ src/
   utils/share.ts           share links (URL-encoded)
   utils/storage.ts         localStorage persistence
 ```
+
+## Deployment
+
+Every push to `main` is tested, built and deployed to GitHub Pages by `.github/workflows/deploy.yml`. The Vite `base` is `/wheel-of-fortune/` to match the Pages URL. In the repo settings, Pages → Source must be **GitHub Actions**.
 
 ## Tests
 
