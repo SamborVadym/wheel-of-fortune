@@ -11,6 +11,7 @@ const isSection = (value: unknown): value is WheelSection =>
 /** Earlier versions kept sections in localStorage. Remove that copy so nothing lingers on the device. */
 export const removeLegacyLocalStorage = (): void => {
   try {
+    // oxlint-disable-next-line no-restricted-globals -- the only allowed use: deleting the copy old versions left behind
     localStorage.removeItem(STORAGE_KEY)
   } catch {
     // Storage can be disabled; there is nothing to clean up then.
