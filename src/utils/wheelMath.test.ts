@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, jest } from '@jest/globals'
 import {
   easeOutCubic,
   FULL_TURN,
@@ -79,5 +79,18 @@ describe('randomIndex', () => {
       seen.add(index)
     }
     expect(seen.size).toBe(5)
+  })
+})
+
+describe('randomIndex without crypto', () => {
+  it('falls back to Math.random', () => {
+    const original = globalThis.crypto
+    Object.defineProperty(globalThis, 'crypto', { value: undefined, configurable: true })
+    jest.spyOn(Math, 'random').mockReturnValue(0.99)
+    try {
+      expect(randomIndex(4)).toBe(3)
+    } finally {
+      Object.defineProperty(globalThis, 'crypto', { value: original, configurable: true })
+    }
   })
 })

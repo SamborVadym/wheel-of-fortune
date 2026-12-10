@@ -10,7 +10,7 @@ A small React app: add your own options, spin the wheel, and share the result.
 
 ## Stack
 
-React 19, TypeScript, Vite, Vitest + Testing Library, oxlint.
+React 19, TypeScript, Vite, Jest (SWC) + React Testing Library, oxlint.
 
 ## Getting started
 
@@ -30,6 +30,7 @@ npm run dev        # http://localhost:3000
 | `npm run preview`    | Serve the production build locally    |
 | `npm test`           | Run the tests once                    |
 | `npm run test:watch` | Run the tests in watch mode           |
+| `npm run test:coverage` | Tests with a coverage report (fails below the thresholds in `jest.config.js`) |
 | `npm run lint`       | Lint with oxlint                      |
 | `npm run typecheck`  | Type-check without building           |
 
@@ -48,6 +49,16 @@ src/
   utils/share.ts           share links (URL-encoded)
   utils/storage.ts         localStorage persistence
 ```
+
+## Tests
+
+Jest with `@swc/jest` (fast TypeScript/JSX transform), jsdom and React Testing Library. Tests sit next to the code (`*.test.ts(x)`); shared helpers are in `src/test/`. Import `describe`, `it`, `expect` and `jest` from `@jest/globals`.
+
+- `utils/` — pure functions, unit tests
+- `hooks/` — `renderHook` with fake timers for the spin animation
+- `components/` and `App.test.tsx` — user-facing behaviour
+
+CI fails if coverage drops below 95% statements/lines/functions or 90% branches.
 
 ## Code style
 

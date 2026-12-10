@@ -1,5 +1,5 @@
-import { describe, expect, it } from 'vitest'
-import { canSpin, createSection, getSpinHint, MAX_NAME_LENGTH, MAX_SECTIONS, MIN_SECTIONS, validateSectionName } from './sections'
+import { describe, expect, it } from '@jest/globals'
+import { canSpin, createId, createSection, getSpinHint, MAX_NAME_LENGTH, MAX_SECTIONS, MIN_SECTIONS, validateSectionName } from './sections'
 
 const makeSections = (count: number) => Array.from({ length: count }, (_, index) => createSection(`Item ${index}`))
 
@@ -44,5 +44,18 @@ describe('getSpinHint', () => {
     expect(getSpinHint(0)).toMatch(/add 2 more sections/i)
     expect(getSpinHint(1)).toMatch(/add 1 more section /i)
     expect(getSpinHint(MIN_SECTIONS)).toBeNull()
+  })
+})
+
+describe('createId without crypto.randomUUID', () => {
+  it('still returns unique ids', () => {
+    const original = globalThis.crypto
+    Object.defineProperty(globalThis, 'crypto', { value: undefined, configurable: true })
+    try {
+      const ids = new Set(Array.from({ length: 50 }, () => createId()))
+      expect(ids.size).toBe(50)
+    } finally {
+      Object.defineProperty(globalThis, 'crypto', { value: original, configurable: true })
+    }
   })
 })
