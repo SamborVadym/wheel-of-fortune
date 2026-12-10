@@ -40,10 +40,13 @@ src/
   App.tsx                  page layout and state
   components/              Wheel (canvas), AddSectionForm, SectionList, ShareButtons
   hooks/useSpin.ts         spin animation
-  lib/wheelMath.ts         angle math and the random pick (pure, unit-tested)
-  lib/sections.ts          validation rules and limits
-  lib/share.ts             share links (URL-encoded)
-  lib/storage.ts           localStorage persistence
+  hooks/useSections.ts     sections state + localStorage
+  hooks/useWheelCanvas.ts  redraws the canvas when the wheel changes
+  utils/wheelMath.ts       angle math and the random pick (pure, unit-tested)
+  utils/wheelCanvas.ts     canvas drawing (pure, unit-tested)
+  utils/sections.ts        validation rules and limits
+  utils/share.ts           share links (URL-encoded)
+  utils/storage.ts         localStorage persistence
 ```
 
 ## Code style

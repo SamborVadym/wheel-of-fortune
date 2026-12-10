@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { canSpin, createSection, MAX_NAME_LENGTH, MAX_SECTIONS, MIN_SECTIONS, validateSectionName } from './sections'
+import { canSpin, createSection, getSpinHint, MAX_NAME_LENGTH, MAX_SECTIONS, MIN_SECTIONS, validateSectionName } from './sections'
 
 const makeSections = (count: number) => Array.from({ length: count }, (_, index) => createSection(`Item ${index}`))
 
@@ -36,5 +36,13 @@ describe('canSpin', () => {
   it(`needs at least ${MIN_SECTIONS} sections`, () => {
     expect(canSpin(makeSections(MIN_SECTIONS - 1))).toBe(false)
     expect(canSpin(makeSections(MIN_SECTIONS))).toBe(true)
+  })
+})
+
+describe('getSpinHint', () => {
+  it('says how many sections are missing', () => {
+    expect(getSpinHint(0)).toMatch(/add 2 more sections/i)
+    expect(getSpinHint(1)).toMatch(/add 1 more section /i)
+    expect(getSpinHint(MIN_SECTIONS)).toBeNull()
   })
 })

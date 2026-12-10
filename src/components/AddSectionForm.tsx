@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from 'react'
 import type { WheelSection } from '../types'
-import { MAX_NAME_LENGTH, validateSectionName } from '../lib/sections'
+import { MAX_NAME_LENGTH, validateSectionName } from '../utils/sections'
 
 type AddSectionFormProps = {
   sections: WheelSection[]
