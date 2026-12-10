@@ -1,70 +1,51 @@
-# Getting Started with Create React App
+# Wheel of Fortune
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A small React app: add your own options, spin the wheel, and share the result.
 
-## Available Scripts
+- Fair spin: the winner is picked with `crypto.getRandomValues`, then the wheel is animated onto it.
+- The animation is time-based, so it looks the same on 60 Hz and 120 Hz screens.
+- At least 2 and at most 24 sections; empty, too long and duplicate names are rejected.
+- Editing is locked while the wheel spins.
+- Sections are saved in `localStorage`.
 
-In the project directory, you can run:
+## Stack
 
-### `npm start`
+React 19, TypeScript, Vite, Vitest + Testing Library, oxlint.
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+## Getting started
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+Requires Node.js 20.19+ or 22.12+.
 
-### `npm test`
+```bash
+npm install
+npm run dev        # http://localhost:3000
+```
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## Scripts
 
-### `npm run build`
+| Command              | What it does                          |
+| -------------------- | ------------------------------------- |
+| `npm run dev`        | Start the dev server                  |
+| `npm run build`      | Type-check and build into `dist/`     |
+| `npm run preview`    | Serve the production build locally    |
+| `npm test`           | Run the tests once                    |
+| `npm run test:watch` | Run the tests in watch mode           |
+| `npm run lint`       | Lint with oxlint                      |
+| `npm run typecheck`  | Type-check without building           |
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+## Project structure
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+```
+src/
+  App.tsx                  page layout and state
+  components/              Wheel (canvas), AddSectionForm, SectionList, ShareButtons
+  hooks/useSpin.ts         spin animation
+  lib/wheelMath.ts         angle math and the random pick (pure, unit-tested)
+  lib/sections.ts          validation rules and limits
+  lib/share.ts             share links (URL-encoded)
+  lib/storage.ts           localStorage persistence
+```
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+## Code style
 
-### `npm run eject`
-
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
-
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
-
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+All functions, React components included, are arrow functions. oxlint enforces this with `func-style`.
