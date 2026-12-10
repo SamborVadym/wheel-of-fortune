@@ -38,6 +38,7 @@ describe('App', () => {
       render(<App />)
       expect(screen.getByRole('heading', { name: /set up your wheel/i })).toBeInTheDocument()
       expect(screen.getByText(/please set up sections/i)).toBeInTheDocument()
+      expect(screen.queryByRole('heading', { name: /sections \(/i })).not.toBeInTheDocument()
       expect(getContinueButton()).toBeDisabled()
       expect(screen.getByText(/add at least 3 sections/i)).toBeInTheDocument()
       expect(screen.queryByRole('status')).not.toBeInTheDocument()
@@ -51,6 +52,7 @@ describe('App', () => {
 
       await user.click(screen.getByRole('button', { name: 'Remove Tea' }))
       expect(screen.getByText(/please set up sections/i)).toBeInTheDocument()
+      expect(screen.queryByRole('heading', { name: /sections \(/i })).not.toBeInTheDocument()
       expect(getContinueButton()).toBeDisabled()
     })
 
@@ -71,6 +73,7 @@ describe('App', () => {
 
       await user.type(getInput(), 'Tea{Enter}')
       expect(screen.queryByText(/please set up sections/i)).not.toBeInTheDocument()
+      expect(screen.getByRole('heading', { name: 'Sections (1)' })).toBeInTheDocument()
       expect(getContinueButton()).toBeDisabled()
 
       await user.type(getInput(), '  Coffee  {Enter}')

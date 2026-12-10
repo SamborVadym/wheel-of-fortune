@@ -6,12 +6,18 @@ type SectionListProps = {
   onRemove: (id: string) => void
 }
 
-export const SectionList = ({ sections, disabled, onRemove }: SectionListProps) => (
-  <section className="section-list" aria-labelledby="section-list-title">
-    <h2 id="section-list-title">Sections ({sections.length})</h2>
-    {sections.length === 0 ? (
-      <p className="empty-state">Please set up sections for your wheel.</p>
-    ) : (
+export const SectionList = ({ sections, disabled, onRemove }: SectionListProps) => {
+  if (sections.length === 0) {
+    return (
+      <section className="section-list" aria-label="Sections">
+        <p className="empty-state">Please set up sections for your wheel.</p>
+      </section>
+    )
+  }
+
+  return (
+    <section className="section-list" aria-labelledby="section-list-title">
+      <h2 id="section-list-title">Sections ({sections.length})</h2>
       <ul>
         {sections.map((section) => (
           <li key={section.id}>
@@ -30,6 +36,6 @@ export const SectionList = ({ sections, disabled, onRemove }: SectionListProps) 
           </li>
         ))}
       </ul>
-    )}
-  </section>
-)
+    </section>
+  )
+}

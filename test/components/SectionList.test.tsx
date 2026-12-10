@@ -14,6 +14,7 @@ describe('SectionList', () => {
   it('shows an empty state', () => {
     render(<SectionList sections={[]} disabled={false} onRemove={jest.fn()} />)
     expect(screen.getByText(/please set up sections/i)).toBeInTheDocument()
+    expect(screen.queryByRole('heading', { name: /sections/i })).not.toBeInTheDocument()
     expect(screen.queryByRole('list')).not.toBeInTheDocument()
   })
 
