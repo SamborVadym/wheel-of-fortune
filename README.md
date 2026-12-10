@@ -6,8 +6,9 @@ A small React app: add your own options, spin the wheel, and share the result.
 
 - Fair spin: the winner is picked with `crypto.getRandomValues`, then the wheel is animated onto it.
 - The animation is time-based, so it looks the same on 60 Hz and 120 Hz screens.
-- At least 2 and at most 24 sections; empty, too long and duplicate names are rejected.
-- Editing is locked while the wheel spins.
+- Two steps: set up the sections on the settings screen (at least 3), then go to the wheel. "Switch to settings" goes back to edit them.
+- At most 24 sections; empty, too long and duplicate names are rejected.
+- Buttons are locked while the wheel spins.
 - Sections are saved in `localStorage`.
 
 ## Stack
@@ -41,9 +42,11 @@ npm run dev        # http://localhost:3000/wheel-of-fortune/
 ```
 src/
   App.tsx                  page layout and state
-  components/              Wheel (canvas), AddSectionForm, SectionList, ShareButtons
+  components/              SettingsScreen, WheelScreen, Wheel (canvas), AddSectionForm, SectionList, ShareButtons
   hooks/useSpin.ts         spin animation
   hooks/useSections.ts     sections state + localStorage
+  hooks/useScreen.ts       settings ↔ wheel screen switching
+  hooks/useWinner.ts       last spin result
   hooks/useWheelCanvas.ts  redraws the canvas when the wheel changes
   utils/wheelMath.ts       angle math and the random pick (pure, unit-tested)
   utils/wheelCanvas.ts     canvas drawing (pure, unit-tested)
