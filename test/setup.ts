@@ -8,4 +8,5 @@ HTMLCanvasElement.prototype.getContext = jest.fn<() => null>(() => null) as unkn
 afterEach(() => {
   cleanup()
   localStorage.clear()
+  sessionStorage.clear()
 })

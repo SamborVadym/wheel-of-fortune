@@ -3,7 +3,7 @@ import type { WheelSection } from '../types'
 import { createSection } from '../utils/sections'
 import { loadSections, saveSections } from '../utils/storage'
 
-/** The wheel's sections, loaded from and saved to localStorage. */
+/** The wheel's sections, loaded from and saved to sessionStorage (this tab only). */
 export const useSections = () => {
   const [sections, setSections] = useState<WheelSection[]>(loadSections)
 

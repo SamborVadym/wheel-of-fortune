@@ -8,7 +8,7 @@ const STORAGE_KEY = 'wheel-of-fortune.sections'
 const NAMES = ['Tea', 'Coffee', 'Juice']
 
 const saveSections = (names: string[]) => {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(names.map((name, index) => ({ id: String(index), name }))))
+  sessionStorage.setItem(STORAGE_KEY, JSON.stringify(names.map((name, index) => ({ id: String(index), name }))))
 }
 
 const getInput = () => screen.getByLabelText(/new wheel section/i)
@@ -56,7 +56,7 @@ describe('App', () => {
       expect(getContinueButton()).toBeDisabled()
     })
 
-    it('ignores the old default sections from a previous version', () => {
+    it('ignores and removes sections saved in localStorage by a previous version', () => {
       localStorage.setItem(
         STORAGE_KEY,
         JSON.stringify(['Pizza', 'Sushi', 'Burgers'].map((name) => ({ id: name, name }))),
@@ -64,7 +64,7 @@ describe('App', () => {
       render(<App />)
       expect(screen.getByText(/please set up sections/i)).toBeInTheDocument()
       expect(getContinueButton()).toBeDisabled()
-      expect(JSON.parse(localStorage.getItem(STORAGE_KEY) ?? 'null')).toEqual([])
+      expect(localStorage.getItem(STORAGE_KEY)).toBeNull()
     })
 
     it('unlocks the wheel at 3 sections', async () => {
@@ -99,11 +99,11 @@ describe('App', () => {
       expect(screen.getByRole('alert')).toHaveTextContent(/already/i)
     })
 
-    it('saves sections to localStorage', async () => {
+    it('saves sections to sessionStorage', async () => {
       const user = userEvent.setup()
       render(<App />)
       await user.type(getInput(), 'Ramen{Enter}')
-      expect(JSON.parse(localStorage.getItem(STORAGE_KEY) ?? '[]')).toEqual([
+      expect(JSON.parse(sessionStorage.getItem(STORAGE_KEY) ?? '[]')).toEqual([
         expect.objectContaining({ name: 'Ramen' }),
       ])
     })

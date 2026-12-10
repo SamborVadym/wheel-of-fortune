@@ -13,7 +13,7 @@ describe('useSections', () => {
 
   it('loads saved sections', () => {
     const saved = [{ id: 'a', name: 'Saved' }]
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(saved))
+    sessionStorage.setItem(STORAGE_KEY, JSON.stringify(saved))
     const { result } = renderHook(() => useSections())
     expect(result.current.sections).toEqual(saved)
   })
@@ -24,11 +24,11 @@ describe('useSections', () => {
 
     const names = result.current.sections.map((section) => section.name)
     expect(names.at(-1)).toBe('Ramen')
-    expect(JSON.parse(localStorage.getItem(STORAGE_KEY) ?? '[]')).toEqual(result.current.sections)
+    expect(JSON.parse(sessionStorage.getItem(STORAGE_KEY) ?? '[]')).toEqual(result.current.sections)
   })
 
   it('removes only the section with the given id', () => {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(SECTIONS))
+    sessionStorage.setItem(STORAGE_KEY, JSON.stringify(SECTIONS))
     const { result } = renderHook(() => useSections())
     const [first, ...rest] = result.current.sections
     act(() => result.current.removeSection(first!.id))
