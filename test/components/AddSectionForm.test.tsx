@@ -1,9 +1,9 @@
 import { fireEvent, render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, it, jest } from '@jest/globals'
-import { SECTIONS } from '../test/fixtures'
-import { MAX_NAME_LENGTH } from '../utils/sections'
-import { AddSectionForm } from './AddSectionForm'
+import { SECTIONS } from '../helpers/fixtures'
+import { MAX_NAME_LENGTH } from '../../src/utils/sections'
+import { AddSectionForm } from '../../src/components/AddSectionForm'
 
 const setup = (disabled = false) => {
   const onAdd = jest.fn<(name: string) => void>()

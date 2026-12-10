@@ -1,8 +1,8 @@
 import { act, renderHook } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals'
-import type { WheelSection } from '../types'
-import { SECTIONS } from '../test/fixtures'
-import { SPIN_DURATION_MS, useSpin } from './useSpin'
+import type { WheelSection } from '../../src/types'
+import { SECTIONS } from '../helpers/fixtures'
+import { SPIN_DURATION_MS, useSpin } from '../../src/hooks/useSpin'
 
 const setup = () => {
   const onFinish = jest.fn<(winner: WheelSection) => void>()

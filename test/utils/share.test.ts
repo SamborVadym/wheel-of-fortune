@@ -1,5 +1,5 @@
 import { describe, expect, it } from '@jest/globals'
-import { buildShareLinks } from './share'
+import { buildShareLinks } from '../../src/utils/share'
 
 describe('buildShareLinks', () => {
   it('encodes text so special characters cannot inject parameters', () => {

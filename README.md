@@ -50,6 +50,7 @@ src/
   utils/sections.ts        validation rules and limits
   utils/share.ts           share links (URL-encoded)
   utils/storage.ts         localStorage persistence
+test/                      tests, same folders as src/ (+ helpers/, setup.ts)
 ```
 
 ## Deployment
@@ -58,11 +59,11 @@ Every push to `main` is tested, built and deployed to GitHub Pages by `.github/w
 
 ## Tests
 
-Jest with `@swc/jest` (fast TypeScript/JSX transform), jsdom and React Testing Library. Tests sit next to the code (`*.test.ts(x)`); shared helpers are in `src/test/`. Import `describe`, `it`, `expect` and `jest` from `@jest/globals`.
+Jest with `@swc/jest` (fast TypeScript/JSX transform), jsdom and React Testing Library. Tests live in the top-level `test/` folder, which mirrors `src/` (for example `src/utils/wheelCanvas.ts` → `test/utils/wheelCanvas.test.ts`). Shared helpers are in `test/helpers/`, global setup in `test/setup.ts`. Import `describe`, `it`, `expect` and `jest` from `@jest/globals`.
 
-- `utils/` — pure functions, unit tests
-- `hooks/` — `renderHook` with fake timers for the spin animation
-- `components/` and `App.test.tsx` — user-facing behaviour
+- `test/utils/` — pure functions, unit tests
+- `test/hooks/` — `renderHook` with fake timers for the spin animation
+- `test/components/` and `test/App.test.tsx` — user-facing behaviour
 
 CI fails if coverage drops below 95% statements/lines/functions or 90% branches.
 

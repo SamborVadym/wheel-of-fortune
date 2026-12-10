@@ -1,5 +1,5 @@
 import { describe, expect, it } from '@jest/globals'
-import { canSpin, createId, createSection, getSpinHint, MAX_NAME_LENGTH, MAX_SECTIONS, MIN_SECTIONS, validateSectionName } from './sections'
+import { canSpin, createId, createSection, getSpinHint, MAX_NAME_LENGTH, MAX_SECTIONS, MIN_SECTIONS, validateSectionName } from '../../src/utils/sections'
 
 const makeSections = (count: number) => Array.from({ length: count }, (_, index) => createSection(`Item ${index}`))
 

@@ -1,6 +1,6 @@
 import { act, fireEvent, render, screen } from '@testing-library/react'
 import { afterEach, describe, expect, it, jest } from '@jest/globals'
-import { ShareButtons } from './ShareButtons'
+import { ShareButtons } from '../../src/components/ShareButtons'
 
 const mockClipboard = (writeText: (text: string) => Promise<void>) => {
   Object.defineProperty(navigator, 'clipboard', { value: { writeText }, configurable: true })

@@ -1,7 +1,7 @@
 import { act, renderHook } from '@testing-library/react'
 import { describe, expect, it } from '@jest/globals'
-import { DEFAULT_SECTIONS } from '../utils/sections'
-import { useSections } from './useSections'
+import { DEFAULT_SECTIONS } from '../../src/utils/sections'
+import { useSections } from '../../src/hooks/useSections'
 
 const STORAGE_KEY = 'wheel-of-fortune.sections'
 

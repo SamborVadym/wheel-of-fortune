@@ -1,8 +1,8 @@
 import { act, fireEvent, render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { afterEach, describe, expect, it, jest } from '@jest/globals'
-import { App } from './App'
-import { SPIN_DURATION_MS } from './hooks/useSpin'
+import { App } from '../src/App'
+import { SPIN_DURATION_MS } from '../src/hooks/useSpin'
 
 const setup = () => {
   const user = userEvent.setup()

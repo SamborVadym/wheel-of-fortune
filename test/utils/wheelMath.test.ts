@@ -7,7 +7,7 @@ import {
   getSpinTarget,
   normalizeAngle,
   randomIndex,
-} from './wheelMath'
+} from '../../src/utils/wheelMath'
 
 describe('normalizeAngle', () => {
   it('maps any angle into [0, 2π)', () => {
