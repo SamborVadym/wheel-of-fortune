@@ -1,5 +1,5 @@
 import { describe, expect, it } from '@jest/globals'
-import { loadSections, saveSections } from './storage'
+import { loadSections, saveSections } from '../../src/utils/storage'
 
 const fallback = [{ id: 'f', name: 'Fallback' }]
 

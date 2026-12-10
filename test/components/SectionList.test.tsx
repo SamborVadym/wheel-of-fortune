@@ -1,8 +1,8 @@
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, it, jest } from '@jest/globals'
-import { SECTIONS } from '../test/fixtures'
-import { SectionList } from './SectionList'
+import { SECTIONS } from '../helpers/fixtures'
+import { SectionList } from '../../src/components/SectionList'
 
 describe('SectionList', () => {
   it('shows every section and the count', () => {

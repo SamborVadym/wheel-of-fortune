@@ -1,9 +1,9 @@
 import { render, screen } from '@testing-library/react'
 import { afterEach, describe, expect, it, jest } from '@jest/globals'
-import { createFakeContext } from '../test/fakeCanvas'
-import { SECTIONS } from '../test/fixtures'
-import { WHEEL_SIZE } from '../utils/wheelCanvas'
-import { Wheel } from './Wheel'
+import { createFakeContext } from '../helpers/fakeCanvas'
+import { SECTIONS } from '../helpers/fixtures'
+import { WHEEL_SIZE } from '../../src/utils/wheelCanvas'
+import { Wheel } from '../../src/components/Wheel'
 
 const mockContext = () => {
   const fake = createFakeContext()

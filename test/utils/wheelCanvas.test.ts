@@ -1,5 +1,5 @@
 import { describe, expect, it } from '@jest/globals'
-import { createFakeContext } from '../test/fakeCanvas'
+import { createFakeContext } from '../helpers/fakeCanvas'
 import {
   drawWheel,
   getLabelFontSize,
@@ -8,7 +8,7 @@ import {
   prepareCanvas,
   truncateToWidth,
   WHEEL_SIZE,
-} from './wheelCanvas'
+} from '../../src/utils/wheelCanvas'
 
 const sections = [
   { id: '1', name: 'Pizza' },
