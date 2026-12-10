@@ -1,6 +1,6 @@
 import type { WheelSection } from '../types'
 
-export const MIN_SECTIONS = 2
+export const MIN_SECTIONS = 3
 export const MAX_SECTIONS = 24
 export const MAX_NAME_LENGTH = 40
 
@@ -9,7 +9,8 @@ export const createId = (): string =>
 
 export const createSection = (name: string): WheelSection => ({ id: createId(), name: name.trim() })
 
-export const DEFAULT_SECTIONS: WheelSection[] = ['Pizza', 'Sushi', 'Burgers'].map(createSection)
+/** First visit starts with an empty wheel: the user sets it up on the settings screen. */
+export const DEFAULT_SECTIONS: WheelSection[] = []
 
 /** Returns an error message, or null when the name can be added. */
 export const validateSectionName = (rawName: string, sections: WheelSection[]): string | null => {
@@ -24,11 +25,12 @@ export const validateSectionName = (rawName: string, sections: WheelSection[]): 
   return null
 }
 
-export const canSpin = (sections: WheelSection[]): boolean => sections.length >= MIN_SECTIONS
+/** The wheel can be opened and spun only with at least MIN_SECTIONS sections. */
+export const hasEnoughSections = (sectionCount: number): boolean => sectionCount >= MIN_SECTIONS
 
-/** Explains why the wheel cannot spin yet, or returns null when it can. */
-export const getSpinHint = (sectionCount: number): string | null => {
+/** Explains why the user cannot continue to the wheel yet, or returns null when they can. */
+export const getMinSectionsHint = (sectionCount: number): string | null => {
   const missing = MIN_SECTIONS - sectionCount
   if (missing <= 0) return null
-  return `Add ${missing} more ${missing === 1 ? 'section' : 'sections'} to spin (at least ${MIN_SECTIONS} needed).`
+  return `Add ${missing} more ${missing === 1 ? 'section' : 'sections'} to continue (at least ${MIN_SECTIONS} needed).`
 }
