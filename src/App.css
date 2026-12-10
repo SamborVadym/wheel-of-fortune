@@ -141,6 +141,15 @@ button:disabled {
   line-height: 1;
 }
 
+.empty-state {
+  margin: 8px 0;
+  padding: 16px;
+  border: 1px dashed #d1d5db;
+  border-radius: 8px;
+  color: #6b7280;
+  text-align: center;
+}
+
 .muted {
   margin: 0;
   color: #6b7280;

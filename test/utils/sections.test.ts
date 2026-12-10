@@ -15,7 +15,7 @@ describe('validateSectionName', () => {
   })
 
   it('rejects duplicates, ignoring case and spaces', () => {
-    expect(validateSectionName('  pizza ', [createSection('Pizza')])).toMatch(/already/)
+    expect(validateSectionName('  tea ', [createSection('Tea')])).toMatch(/already/)
   })
 
   it('rejects new sections once the wheel is full', () => {

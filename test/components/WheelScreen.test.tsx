@@ -36,7 +36,7 @@ describe('WheelScreen', () => {
 
   it('shows the winner and share buttons', () => {
     renderWheel({ winner: SECTIONS[1]! })
-    expect(screen.getByText(/you got/i)).toHaveTextContent('You got: Sushi')
+    expect(screen.getByText(/you got/i)).toHaveTextContent('You got: Coffee')
     expect(screen.getByRole('link', { name: /share on x/i })).toBeInTheDocument()
   })
 })

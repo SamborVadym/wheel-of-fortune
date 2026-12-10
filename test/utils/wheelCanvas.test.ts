@@ -11,14 +11,14 @@ import {
 } from '../../src/utils/wheelCanvas'
 
 const sections = [
-  { id: '1', name: 'Pizza' },
-  { id: '2', name: 'Sushi' },
-  { id: '3', name: 'Burgers' },
+  { id: '1', name: 'Tea' },
+  { id: '2', name: 'Coffee' },
+  { id: '3', name: 'Juice' },
 ]
 
 describe('truncateToWidth', () => {
   it('keeps text that fits', () => {
-    expect(truncateToWidth(createFakeContext().ctx, 'Pizza', 50)).toBe('Pizza')
+    expect(truncateToWidth(createFakeContext().ctx, 'Tea', 50)).toBe('Tea')
   })
 
   it('cuts long text and adds an ellipsis that still fits', () => {
@@ -43,7 +43,7 @@ describe('getLabelFontSize', () => {
 
 describe('getWheelLabel', () => {
   it('lists the sections for screen readers', () => {
-    expect(getWheelLabel(sections)).toBe('Wheel with 3 sections: Pizza, Sushi, Burgers')
+    expect(getWheelLabel(sections)).toBe('Wheel with 3 sections: Tea, Coffee, Juice')
   })
 })
 
@@ -64,6 +64,6 @@ describe('drawWheel', () => {
     drawWheel(ctx, sections, 0)
     expect(mocks.clearRect).toHaveBeenCalledWith(0, 0, WHEEL_SIZE, WHEEL_SIZE)
     expect(mocks.arc).toHaveBeenCalledTimes(sections.length)
-    expect(mocks.fillText.mock.calls.map(([text]) => text)).toEqual(['Pizza', 'Sushi', 'Burgers'])
+    expect(mocks.fillText.mock.calls.map(([text]) => text)).toEqual(['Tea', 'Coffee', 'Juice'])
   })
 })

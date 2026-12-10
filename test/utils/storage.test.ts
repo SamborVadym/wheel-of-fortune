@@ -1,20 +1,55 @@
 import { describe, expect, it } from '@jest/globals'
-import { loadSections, saveSections } from '../../src/utils/storage'
+import { isLegacyDefaultList, loadSections, saveSections } from '../../src/utils/storage'
 
-const fallback = [{ id: 'f', name: 'Fallback' }]
+const STORAGE_KEY = 'wheel-of-fortune.sections'
+const named = (...names: string[]) => names.map((name, index) => ({ id: `id-${index}`, name }))
 
 describe('storage', () => {
   it('round-trips sections', () => {
-    const sections = [{ id: '1', name: 'One' }, { id: '2', name: 'Two' }]
+    const sections = named('One', 'Two')
     saveSections(sections)
-    expect(loadSections(fallback)).toEqual(sections)
+    expect(loadSections()).toEqual(sections)
   })
 
-  it('falls back on missing or broken data', () => {
-    expect(loadSections(fallback)).toBe(fallback)
-    localStorage.setItem('wheel-of-fortune.sections', '{not json')
-    expect(loadSections(fallback)).toBe(fallback)
-    localStorage.setItem('wheel-of-fortune.sections', JSON.stringify([{ id: 1 }]))
-    expect(loadSections(fallback)).toBe(fallback)
+  it('returns an empty list on missing or broken data', () => {
+    expect(loadSections()).toEqual([])
+    localStorage.setItem(STORAGE_KEY, '{not json')
+    expect(loadSections()).toEqual([])
+    localStorage.setItem(STORAGE_KEY, JSON.stringify([{ id: 1 }]))
+    expect(loadSections()).toEqual([])
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({ id: '1', name: 'Not an array' }))
+    expect(loadSections()).toEqual([])
+  })
+
+  it('ignores the old Pizza/Sushi/Burgers defaults saved by earlier versions', () => {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(named('Pizza', 'Sushi', 'Burgers')))
+    expect(loadSections()).toEqual([])
+  })
+
+  it('keeps lists that only share some of the old default names', () => {
+    const sections = named('Pizza', 'Sushi', 'Burgers', 'Tacos')
+    saveSections(sections)
+    expect(loadSections()).toEqual(sections)
+  })
+
+  it('does not throw when storage is unavailable', () => {
+    const original = Storage.prototype.setItem
+    Storage.prototype.setItem = () => {
+      throw new Error('QuotaExceededError')
+    }
+    try {
+      expect(() => saveSections(named('One'))).not.toThrow()
+    } finally {
+      Storage.prototype.setItem = original
+    }
+  })
+})
+
+describe('isLegacyDefaultList', () => {
+  it('matches only the exact old default list', () => {
+    expect(isLegacyDefaultList(named('Pizza', 'Sushi', 'Burgers'))).toBe(true)
+    expect(isLegacyDefaultList(named('Burgers', 'Sushi', 'Pizza'))).toBe(false)
+    expect(isLegacyDefaultList(named('Pizza', 'Sushi'))).toBe(false)
+    expect(isLegacyDefaultList(named('pizza', 'sushi', 'burgers'))).toBe(false)
   })
 })

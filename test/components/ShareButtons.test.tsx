@@ -29,12 +29,12 @@ describe('ShareButtons', () => {
     jest.useFakeTimers()
     const writeText = jest.fn<(text: string) => Promise<void>>().mockResolvedValue(undefined)
     mockClipboard(writeText)
-    render(<ShareButtons result="Pizza" />)
+    render(<ShareButtons result="Tea" />)
 
     await act(async () => {
       fireEvent.click(screen.getByRole('button', { name: /copy result/i }))
     })
-    expect(writeText).toHaveBeenCalledWith(expect.stringContaining('Pizza'))
+    expect(writeText).toHaveBeenCalledWith(expect.stringContaining('Tea'))
     expect(screen.getByRole('button', { name: 'Copied!' })).toBeInTheDocument()
 
     act(() => {
@@ -45,7 +45,7 @@ describe('ShareButtons', () => {
 
   it('says so when copying fails', async () => {
     mockClipboard(jest.fn<(text: string) => Promise<void>>().mockRejectedValue(new Error('denied')))
-    render(<ShareButtons result="Pizza" />)
+    render(<ShareButtons result="Tea" />)
     await act(async () => {
       fireEvent.click(screen.getByRole('button', { name: /copy result/i }))
     })
@@ -53,7 +53,7 @@ describe('ShareButtons', () => {
   })
 
   it('handles a missing clipboard API (plain http)', async () => {
-    render(<ShareButtons result="Pizza" />)
+    render(<ShareButtons result="Tea" />)
     await act(async () => {
       fireEvent.click(screen.getByRole('button', { name: /copy result/i }))
     })

@@ -20,13 +20,13 @@ describe('Wheel', () => {
 
   it('describes the sections for screen readers', () => {
     render(<Wheel sections={SECTIONS} rotation={0} />)
-    expect(screen.getByRole('img')).toHaveAccessibleName('Wheel with 3 sections: Pizza, Sushi, Burgers')
+    expect(screen.getByRole('img')).toHaveAccessibleName('Wheel with 3 sections: Tea, Coffee, Juice')
   })
 
   it('draws every section label', () => {
     const mocks = mockContext()
     render(<Wheel sections={SECTIONS} rotation={0} />)
-    expect(mocks.fillText.mock.calls.map(([text]) => text)).toEqual(['Pizza', 'Sushi', 'Burgers'])
+    expect(mocks.fillText.mock.calls.map(([text]) => text)).toEqual(['Tea', 'Coffee', 'Juice'])
   })
 
   it('redraws when the rotation changes', () => {
