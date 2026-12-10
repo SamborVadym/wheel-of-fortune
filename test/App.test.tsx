@@ -39,7 +39,19 @@ describe('App', () => {
       expect(screen.getByRole('heading', { name: /set up your wheel/i })).toBeInTheDocument()
       expect(screen.getByText(/please set up sections/i)).toBeInTheDocument()
       expect(getContinueButton()).toBeDisabled()
-      expect(screen.getByRole('status')).toHaveTextContent(/add 3 more sections/i)
+      expect(screen.queryByRole('status')).not.toBeInTheDocument()
+    })
+
+    it('hides the hint again when the last section is removed', async () => {
+      const user = userEvent.setup()
+      render(<App />)
+      await user.type(getInput(), 'Tea{Enter}')
+      expect(screen.getByRole('status')).toBeInTheDocument()
+
+      await user.click(screen.getByRole('button', { name: 'Remove Tea' }))
+      expect(screen.queryByRole('status')).not.toBeInTheDocument()
+      expect(screen.getByText(/please set up sections/i)).toBeInTheDocument()
+      expect(getContinueButton()).toBeDisabled()
     })
 
     it('ignores the old default sections from a previous version', () => {
@@ -58,6 +70,9 @@ describe('App', () => {
       render(<App />)
 
       await user.type(getInput(), 'Tea{Enter}')
+      expect(screen.queryByText(/please set up sections/i)).not.toBeInTheDocument()
+      expect(screen.getByRole('status')).toHaveTextContent(/add 2 more sections/i)
+
       await user.type(getInput(), '  Coffee  {Enter}')
       expect(getContinueButton()).toBeDisabled()
       expect(screen.getByRole('status')).toHaveTextContent(/add 1 more section/i)

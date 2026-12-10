@@ -11,7 +11,8 @@ export const App = () => {
   const { sections, addSection, removeSection } = useSections()
   const { winner, setWinner, clearWinner, clearWinnerIfRemoved } = useWinner()
   const { rotation, spinning, spin } = useSpin(setWinner)
-  const { screen, openWheel, openSettings } = useScreen(hasEnoughSections(sections.length))
+  const enoughSections = hasEnoughSections(sections.length)
+  const { screen, openWheel, openSettings } = useScreen(enoughSections)
 
   const handleRemove = (id: string) => {
     removeSection(id)
@@ -30,6 +31,7 @@ export const App = () => {
         <SettingsScreen
           sections={sections}
           hint={getMinSectionsHint(sections.length)}
+          canContinue={enoughSections}
           onAdd={addSection}
           onRemove={handleRemove}
           onContinue={openWheel}

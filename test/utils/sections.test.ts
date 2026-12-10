@@ -41,8 +41,12 @@ describe('hasEnoughSections', () => {
 })
 
 describe('getMinSectionsHint', () => {
+  it('stays quiet for an empty list', () => {
+    expect(getMinSectionsHint(0)).toBeNull()
+  })
+
   it('says how many sections are missing', () => {
-    expect(getMinSectionsHint(0)).toMatch(/add 3 more sections to continue/i)
+    expect(getMinSectionsHint(1)).toMatch(/add 2 more sections to continue/i)
     expect(getMinSectionsHint(2)).toMatch(/add 1 more section to continue/i)
     expect(getMinSectionsHint(MIN_SECTIONS)).toBeNull()
     expect(getMinSectionsHint(10)).toBeNull()
