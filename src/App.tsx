@@ -4,7 +4,7 @@ import { useScreen } from './hooks/useScreen'
 import { useSections } from './hooks/useSections'
 import { useSpin } from './hooks/useSpin'
 import { useWinner } from './hooks/useWinner'
-import { getMinSectionsHint, hasEnoughSections } from './utils/sections'
+import { hasEnoughSections } from './utils/sections'
 import './App.css'
 
 export const App = () => {
@@ -30,7 +30,6 @@ export const App = () => {
       {screen === 'settings' ? (
         <SettingsScreen
           sections={sections}
-          hint={getMinSectionsHint(sections.length)}
           canContinue={enoughSections}
           onAdd={addSection}
           onRemove={handleRemove}

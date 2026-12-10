@@ -39,17 +39,17 @@ describe('App', () => {
       expect(screen.getByRole('heading', { name: /set up your wheel/i })).toBeInTheDocument()
       expect(screen.getByText(/please set up sections/i)).toBeInTheDocument()
       expect(getContinueButton()).toBeDisabled()
+      expect(screen.getByText(/add at least 3 sections/i)).toBeInTheDocument()
       expect(screen.queryByRole('status')).not.toBeInTheDocument()
     })
 
-    it('hides the hint again when the last section is removed', async () => {
+    it('shows the empty message again when the last section is removed', async () => {
       const user = userEvent.setup()
       render(<App />)
       await user.type(getInput(), 'Tea{Enter}')
-      expect(screen.getByRole('status')).toBeInTheDocument()
+      expect(screen.queryByText(/please set up sections/i)).not.toBeInTheDocument()
 
       await user.click(screen.getByRole('button', { name: 'Remove Tea' }))
-      expect(screen.queryByRole('status')).not.toBeInTheDocument()
       expect(screen.getByText(/please set up sections/i)).toBeInTheDocument()
       expect(getContinueButton()).toBeDisabled()
     })
@@ -71,15 +71,13 @@ describe('App', () => {
 
       await user.type(getInput(), 'Tea{Enter}')
       expect(screen.queryByText(/please set up sections/i)).not.toBeInTheDocument()
-      expect(screen.getByRole('status')).toHaveTextContent(/add 2 more sections/i)
+      expect(getContinueButton()).toBeDisabled()
 
       await user.type(getInput(), '  Coffee  {Enter}')
       expect(getContinueButton()).toBeDisabled()
-      expect(screen.getByRole('status')).toHaveTextContent(/add 1 more section/i)
 
       await user.type(getInput(), 'Juice{Enter}')
       expect(getContinueButton()).toBeEnabled()
-      expect(screen.queryByRole('status')).not.toBeInTheDocument()
       expect(screen.getByText('Coffee')).toBeInTheDocument()
     })
 
@@ -154,7 +152,7 @@ describe('App', () => {
       await user.click(screen.getByRole('button', { name: 'Remove Tea' }))
 
       expect(getContinueButton()).toBeDisabled()
-      expect(screen.getByRole('status')).toHaveTextContent(/add 1 more section/i)
+      expect(screen.getByText(/add at least 3 sections/i)).toBeInTheDocument()
     })
 
     it('clears the result when the winning section is removed in settings', async () => {
