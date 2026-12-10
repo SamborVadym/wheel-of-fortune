@@ -25,9 +25,3 @@ export const validateSectionName = (rawName: string, sections: WheelSection[]): 
 /** The wheel can be opened and spun only with at least MIN_SECTIONS sections. */
 export const hasEnoughSections = (sectionCount: number): boolean => sectionCount >= MIN_SECTIONS
 
-/** Explains why the user cannot continue to the wheel yet, or returns null when they can. */
-export const getMinSectionsHint = (sectionCount: number): string | null => {
-  const missing = MIN_SECTIONS - sectionCount
-  if (missing <= 0) return null
-  return `Add ${missing} more ${missing === 1 ? 'section' : 'sections'} to continue (at least ${MIN_SECTIONS} needed).`
-}

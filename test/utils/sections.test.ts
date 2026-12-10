@@ -1,5 +1,5 @@
 import { describe, expect, it } from '@jest/globals'
-import { createId, createSection, getMinSectionsHint, hasEnoughSections, MAX_NAME_LENGTH, MAX_SECTIONS, MIN_SECTIONS, validateSectionName } from '../../src/utils/sections'
+import { createId, createSection, hasEnoughSections, MAX_NAME_LENGTH, MAX_SECTIONS, MIN_SECTIONS, validateSectionName } from '../../src/utils/sections'
 
 const makeSections = (count: number) => Array.from({ length: count }, (_, index) => createSection(`Item ${index}`))
 
@@ -37,15 +37,6 @@ describe('hasEnoughSections', () => {
     expect(MIN_SECTIONS).toBe(3)
     expect(hasEnoughSections(MIN_SECTIONS - 1)).toBe(false)
     expect(hasEnoughSections(MIN_SECTIONS)).toBe(true)
-  })
-})
-
-describe('getMinSectionsHint', () => {
-  it('says how many sections are missing', () => {
-    expect(getMinSectionsHint(0)).toMatch(/add 3 more sections to continue/i)
-    expect(getMinSectionsHint(2)).toMatch(/add 1 more section to continue/i)
-    expect(getMinSectionsHint(MIN_SECTIONS)).toBeNull()
-    expect(getMinSectionsHint(10)).toBeNull()
   })
 })
 

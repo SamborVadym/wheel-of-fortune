@@ -4,13 +4,13 @@ import { describe, expect, it, jest } from '@jest/globals'
 import { SettingsScreen } from '../../src/components/SettingsScreen'
 import { SECTIONS } from '../helpers/fixtures'
 
-const renderSettings = (hint: string | null = null) => {
+const renderSettings = (canContinue = true) => {
   const handlers = {
     onAdd: jest.fn<(name: string) => void>(),
     onRemove: jest.fn<(id: string) => void>(),
     onContinue: jest.fn<() => void>(),
   }
-  render(<SettingsScreen sections={SECTIONS} hint={hint} {...handlers} />)
+  render(<SettingsScreen sections={SECTIONS} canContinue={canContinue} {...handlers} />)
   return handlers
 }
 
@@ -28,10 +28,21 @@ describe('SettingsScreen', () => {
     expect(onContinue).toHaveBeenCalledTimes(1)
   })
 
-  it('blocks continuing and shows the hint', () => {
-    renderSettings('Add 1 more section to continue.')
-    expect(screen.getByRole('button', { name: /go to the wheel/i })).toBeDisabled()
-    expect(screen.getByRole('status')).toHaveTextContent('Add 1 more section to continue.')
+  it('shows a neutral hint about the minimum, linked to the button', () => {
+    renderSettings()
+    const button = screen.getByRole('button', { name: /go to the wheel/i })
+    expect(screen.getByText('Add at least 3 sections to go to the wheel.')).toHaveClass('muted')
+    expect(button).toHaveAccessibleDescription('Add at least 3 sections to go to the wheel.')
+    expect(screen.queryByRole('status')).not.toBeInTheDocument()
+    expect(screen.queryByRole('alert')).not.toBeInTheDocument()
+  })
+
+  it('blocks continuing when not allowed', async () => {
+    const { onContinue } = renderSettings(false)
+    const button = screen.getByRole('button', { name: /go to the wheel/i })
+    expect(button).toBeDisabled()
+    await userEvent.click(button)
+    expect(onContinue).not.toHaveBeenCalled()
   })
 
   it('passes add and remove through', async () => {
