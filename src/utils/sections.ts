@@ -25,3 +25,10 @@ export const validateSectionName = (rawName: string, sections: WheelSection[]): 
 }
 
 export const canSpin = (sections: WheelSection[]): boolean => sections.length >= MIN_SECTIONS
+
+/** Explains why the wheel cannot spin yet, or returns null when it can. */
+export const getSpinHint = (sectionCount: number): string | null => {
+  const missing = MIN_SECTIONS - sectionCount
+  if (missing <= 0) return null
+  return `Add ${missing} more ${missing === 1 ? 'section' : 'sections'} to spin (at least ${MIN_SECTIONS} needed).`
+}

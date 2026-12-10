@@ -1,30 +1,23 @@
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useState } from 'react'
 import type { WheelSection } from './types'
 import { AddSectionForm } from './components/AddSectionForm'
 import { SectionList } from './components/SectionList'
 import { ShareButtons } from './components/ShareButtons'
 import { Wheel } from './components/Wheel'
+import { useSections } from './hooks/useSections'
 import { useSpin } from './hooks/useSpin'
-import { canSpin, createSection, DEFAULT_SECTIONS, MIN_SECTIONS } from './lib/sections'
-import { loadSections, saveSections } from './lib/storage'
+import { getSpinHint } from './utils/sections'
 import './App.css'
 
 export const App = () => {
-  const [sections, setSections] = useState<WheelSection[]>(() => loadSections(DEFAULT_SECTIONS))
+  const { sections, addSection, removeSection } = useSections()
   const [winner, setWinner] = useState<WheelSection | null>(null)
   const { rotation, spinning, spin } = useSpin(useCallback((picked: WheelSection) => setWinner(picked), []))
-  const spinAllowed = canSpin(sections)
+  const spinHint = getSpinHint(sections.length)
+  const spinAllowed = spinHint === null
 
-  useEffect(() => {
-    saveSections(sections)
-  }, [sections])
-
-  const addSection = (name: string) => {
-    setSections((current) => [...current, createSection(name)])
-  }
-
-  const removeSection = (id: string) => {
-    setSections((current) => current.filter((section) => section.id !== id))
+  const handleRemove = (id: string) => {
+    removeSection(id)
     setWinner((current) => (current?.id === id ? null : current))
   }
 
@@ -33,8 +26,6 @@ export const App = () => {
     setWinner(null)
     spin(sections)
   }
-
-  const missing = MIN_SECTIONS - sections.length
 
   return (
     <div className="app">
@@ -49,9 +40,9 @@ export const App = () => {
             {spinning ? 'Spinning…' : 'Spin the wheel!'}
           </button>
 
-          {!spinAllowed && (
+          {spinHint && (
             <p className="hint" role="status">
-              Add {missing} more {missing === 1 ? 'section' : 'sections'} to spin (at least {MIN_SECTIONS} needed).
+              {spinHint}
             </p>
           )}
 
@@ -66,7 +57,7 @@ export const App = () => {
           {winner && !spinning && <ShareButtons result={winner.name} />}
         </main>
 
-        <SectionList sections={sections} disabled={spinning} onRemove={removeSection} />
+        <SectionList sections={sections} disabled={spinning} onRemove={handleRemove} />
       </div>
     </div>
   )

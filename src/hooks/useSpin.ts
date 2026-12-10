@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import type { WheelSection } from '../types'
-import { easeOutCubic, getSegmentIndexAtPointer, getSpinTarget, randomIndex } from '../lib/wheelMath'
+import { easeOutCubic, getSegmentIndexAtPointer, getSpinTarget, randomIndex } from '../utils/wheelMath'
 
 export const SPIN_DURATION_MS = 5000
 const EXTRA_TURNS = 5

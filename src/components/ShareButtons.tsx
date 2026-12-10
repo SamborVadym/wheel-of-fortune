@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { buildShareLinks, getShareText } from '../lib/share'
+import { buildShareLinks, getShareText } from '../utils/share'
 
 type CopyState = 'idle' | 'copied' | 'failed'
 
