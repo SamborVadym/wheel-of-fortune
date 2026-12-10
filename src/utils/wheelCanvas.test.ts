@@ -1,4 +1,5 @@
-import { describe, expect, it, vi } from 'vitest'
+import { describe, expect, it } from '@jest/globals'
+import { createFakeContext } from '../test/fakeCanvas'
 import {
   drawWheel,
   getLabelFontSize,
@@ -8,30 +9,6 @@ import {
   truncateToWidth,
   WHEEL_SIZE,
 } from './wheelCanvas'
-
-type Noop = () => void
-
-/** Fake 2D context: every character is 10px wide, every drawing call is recorded. */
-const createFakeContext = () => {
-  const mocks = {
-    measureText: vi.fn<(text: string) => TextMetrics>((text) => ({ width: text.length * 10 }) as TextMetrics),
-    fillText: vi.fn<(text: string, x: number, y: number) => void>(),
-    setTransform: vi.fn<(a: number, b: number, c: number, d: number, e: number, f: number) => void>(),
-    clearRect: vi.fn<(x: number, y: number, width: number, height: number) => void>(),
-    arc: vi.fn<Noop>(),
-    beginPath: vi.fn<Noop>(),
-    moveTo: vi.fn<Noop>(),
-    lineTo: vi.fn<Noop>(),
-    closePath: vi.fn<Noop>(),
-    fill: vi.fn<Noop>(),
-    stroke: vi.fn<Noop>(),
-    save: vi.fn<Noop>(),
-    restore: vi.fn<Noop>(),
-    translate: vi.fn<Noop>(),
-    rotate: vi.fn<Noop>(),
-  }
-  return { ctx: mocks as unknown as CanvasRenderingContext2D, mocks }
-}
 
 const sections = [
   { id: '1', name: 'Pizza' },

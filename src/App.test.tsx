@@ -1,6 +1,6 @@
 import { act, fireEvent, render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { afterEach, describe, expect, it, vi } from 'vitest'
+import { afterEach, describe, expect, it, jest } from '@jest/globals'
 import { App } from './App'
 import { SPIN_DURATION_MS } from './hooks/useSpin'
 
@@ -14,7 +14,7 @@ const getSectionItems = () => within(screen.getByRole('region', { name: /section
 
 describe('App', () => {
   afterEach(() => {
-    vi.useRealTimers()
+    jest.useRealTimers()
   })
 
   it('shows the default sections', () => {
@@ -55,7 +55,7 @@ describe('App', () => {
   })
 
   it('locks editing while spinning and announces a winner from the list', async () => {
-    vi.useFakeTimers()
+    jest.useFakeTimers()
     render(<App />)
 
     fireEvent.click(screen.getByRole('button', { name: /spin the wheel/i }))
@@ -65,13 +65,43 @@ describe('App', () => {
     expect(screen.getByRole('button', { name: 'Remove Pizza' })).toBeDisabled()
 
     await act(async () => {
-      await vi.advanceTimersByTimeAsync(SPIN_DURATION_MS + 100)
+      await jest.advanceTimersByTimeAsync(SPIN_DURATION_MS + 100)
     })
 
     const result = screen.getByText(/you got/i)
     expect(['Pizza', 'Sushi', 'Burgers']).toContain(within(result).getByRole('strong').textContent)
     expect(screen.getByRole('button', { name: 'Remove Pizza' })).toBeEnabled()
     expect(screen.getByRole('link', { name: /share on x/i })).toHaveAttribute('rel', 'noopener noreferrer')
+  })
+
+  it('clears the result when the winning section is removed', async () => {
+    jest.useFakeTimers()
+    render(<App />)
+    fireEvent.click(screen.getByRole('button', { name: /spin the wheel/i }))
+    await act(async () => {
+      await jest.advanceTimersByTimeAsync(SPIN_DURATION_MS + 100)
+    })
+
+    const winnerName = within(screen.getByText(/you got/i)).getByRole('strong').textContent
+    fireEvent.click(screen.getByRole('button', { name: `Remove ${winnerName}` }))
+
+    expect(screen.queryByText(/you got/i)).not.toBeInTheDocument()
+    expect(screen.queryByRole('link', { name: /share on x/i })).not.toBeInTheDocument()
+  })
+
+  it('keeps the result when another section is removed', async () => {
+    jest.useFakeTimers()
+    render(<App />)
+    fireEvent.click(screen.getByRole('button', { name: /spin the wheel/i }))
+    await act(async () => {
+      await jest.advanceTimersByTimeAsync(SPIN_DURATION_MS + 100)
+    })
+
+    const winnerName = within(screen.getByText(/you got/i)).getByRole('strong').textContent
+    const other = ['Pizza', 'Sushi', 'Burgers'].find((name) => name !== winnerName)
+    fireEvent.click(screen.getByRole('button', { name: `Remove ${other}` }))
+
+    expect(screen.getByText(/you got/i)).toBeInTheDocument()
   })
 
   it('saves sections to localStorage', async () => {

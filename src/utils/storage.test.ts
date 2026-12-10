@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it } from '@jest/globals'
 import { loadSections, saveSections } from './storage'
 
 const fallback = [{ id: 'f', name: 'Fallback' }]
