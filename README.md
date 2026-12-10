@@ -9,7 +9,7 @@ A small React app: add your own options, spin the wheel, and share the result.
 - Two steps: set up the sections on the settings screen (at least 3), then go to the wheel. "Switch to settings" goes back to edit them.
 - At most 24 sections; empty, too long and duplicate names are rejected.
 - Buttons are locked while the wheel spins.
-- Sections are saved in `localStorage`.
+- Sections are saved in `sessionStorage`: they survive a reload but are cleared when the tab is closed.
 
 ## Stack
 
@@ -44,7 +44,7 @@ src/
   App.tsx                  page layout and state
   components/              SettingsScreen, WheelScreen, Wheel (canvas), AddSectionForm, SectionList, ShareButtons
   hooks/useSpin.ts         spin animation
-  hooks/useSections.ts     sections state + localStorage
+  hooks/useSections.ts     sections state + sessionStorage
   hooks/useScreen.ts       settings ↔ wheel screen switching
   hooks/useWinner.ts       last spin result
   hooks/useWheelCanvas.ts  redraws the canvas when the wheel changes
@@ -52,7 +52,7 @@ src/
   utils/wheelCanvas.ts     canvas drawing (pure, unit-tested)
   utils/sections.ts        validation rules and limits
   utils/share.ts           share links (URL-encoded)
-  utils/storage.ts         localStorage persistence
+  utils/storage.ts         sessionStorage persistence
 test/                      tests, same folders as src/ (+ helpers/, setup.ts)
 ```
 
