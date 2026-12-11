@@ -1,12 +1,7 @@
 import type { WheelSection } from '../types'
+import { sanitizeSections } from './sections'
 
 const STORAGE_KEY = 'wheel-of-fortune.sections'
-
-const isSection = (value: unknown): value is WheelSection =>
-  typeof value === 'object' &&
-  value !== null &&
-  typeof (value as WheelSection).id === 'string' &&
-  typeof (value as WheelSection).name === 'string'
 
 /** Earlier versions kept sections in localStorage. Remove that copy so nothing lingers on the device. */
 export const removeLegacyLocalStorage = (): void => {
@@ -24,8 +19,7 @@ export const loadSections = (): WheelSection[] => {
   try {
     const raw = sessionStorage.getItem(STORAGE_KEY)
     if (!raw) return []
-    const parsed: unknown = JSON.parse(raw)
-    return Array.isArray(parsed) && parsed.every(isSection) ? parsed : []
+    return sanitizeSections(JSON.parse(raw))
   } catch {
     return []
   }

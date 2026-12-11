@@ -1,5 +1,5 @@
 import { describe, expect, it } from '@jest/globals'
-import { createId, createSection, hasEnoughSections, MAX_NAME_LENGTH, MAX_SECTIONS, MIN_SECTIONS, validateSectionName } from '../../src/utils/sections'
+import { createId, createSection, hasEnoughSections, MAX_NAME_LENGTH, MAX_SECTIONS, MIN_SECTIONS, sanitizeSections, validateSectionName } from '../../src/utils/sections'
 
 const makeSections = (count: number) => Array.from({ length: count }, (_, index) => createSection(`Item ${index}`))
 
@@ -50,5 +50,42 @@ describe('createId without crypto.randomUUID', () => {
     } finally {
       Object.defineProperty(globalThis, 'crypto', { value: original, configurable: true })
     }
+  })
+})
+
+describe('sanitizeSections', () => {
+  it('returns an empty list for anything that is not an array', () => {
+    expect(sanitizeSections(null)).toEqual([])
+    expect(sanitizeSections({ id: '1', name: 'A' })).toEqual([])
+  })
+
+  it('drops malformed, empty and too long entries and trims names', () => {
+    const result = sanitizeSections([
+      { id: 'a', name: '  One  ' },
+      { id: 'b', name: '   ' },
+      { id: '', name: 'No id' },
+      { id: 'c', name: 'x'.repeat(MAX_NAME_LENGTH + 1) },
+      { id: 4, name: 'Bad id' },
+      'text',
+    ])
+    expect(result).toEqual([{ id: 'a', name: 'One' }])
+  })
+
+  it('drops repeated ids and repeated names (ignoring case)', () => {
+    const result = sanitizeSections([
+      { id: 'a', name: 'Pizza' },
+      { id: 'a', name: 'Sushi' },
+      { id: 'b', name: 'PIZZA' },
+      { id: 'c', name: 'Tea' },
+    ])
+    expect(result).toEqual([
+      { id: 'a', name: 'Pizza' },
+      { id: 'c', name: 'Tea' },
+    ])
+  })
+
+  it('keeps at most MAX_SECTIONS entries', () => {
+    const many = Array.from({ length: MAX_SECTIONS + 5 }, (_, index) => ({ id: `id-${index}`, name: `Item ${index}` }))
+    expect(sanitizeSections(many)).toHaveLength(MAX_SECTIONS)
   })
 })
