@@ -37,18 +37,24 @@ export const truncateToWidth = (
   return withEllipsis(end)
 }
 
-/** Sizes the canvas buffer for the screen's pixel ratio, so the wheel stays sharp on Retina. */
+/**
+ * Sizes the canvas buffer for the screen's pixel ratio, so the wheel stays sharp on Retina.
+ * The buffer size is rounded because a canvas can only have whole pixels. Without rounding,
+ * a fractional ratio (browser zoom 110%, some Android phones) never matches the stored width,
+ * so the buffer would be reallocated on every animation frame.
+ */
 export const prepareCanvas = (
   canvas: HTMLCanvasElement,
   ctx: CanvasRenderingContext2D,
   pixelRatio: number,
 ): void => {
-  const bufferSize = WHEEL_SIZE * pixelRatio
+  const bufferSize = Math.round(WHEEL_SIZE * pixelRatio)
   if (canvas.width !== bufferSize) {
     canvas.width = bufferSize
     canvas.height = bufferSize
   }
-  ctx.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0)
+  const scale = bufferSize / WHEEL_SIZE
+  ctx.setTransform(scale, 0, 0, scale, 0, 0)
 }
 
 const drawSegment = (

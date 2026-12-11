@@ -69,6 +69,28 @@ describe('prepareCanvas', () => {
     expect(canvas.height).toBe(WHEEL_SIZE * 2)
     expect(mocks.setTransform).toHaveBeenCalledWith(2, 0, 0, 2, 0, 0)
   })
+
+  it('rounds the buffer for a fractional pixel ratio and does not resize it again', () => {
+    const canvas = document.createElement('canvas')
+    const { ctx, mocks } = createFakeContext()
+    prepareCanvas(canvas, ctx, 1.1)
+    expect(canvas.width).toBe(440)
+    expect(canvas.height).toBe(440)
+    expect(mocks.setTransform).toHaveBeenLastCalledWith(1.1, 0, 0, 1.1, 0, 0)
+
+    // Setting width or height clears the canvas, so a second call must leave both alone.
+    canvas.height = 7
+    prepareCanvas(canvas, ctx, 1.1)
+    expect(canvas.height).toBe(7)
+  })
+
+  it('scales by the real buffer size when the ratio does not give whole pixels', () => {
+    const canvas = document.createElement('canvas')
+    const { ctx, mocks } = createFakeContext()
+    prepareCanvas(canvas, ctx, 1.3333)
+    expect(canvas.width).toBe(533)
+    expect(mocks.setTransform).toHaveBeenLastCalledWith(533 / WHEEL_SIZE, 0, 0, 533 / WHEEL_SIZE, 0, 0)
+  })
 })
 
 describe('drawWheel', () => {
