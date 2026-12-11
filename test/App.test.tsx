@@ -194,7 +194,7 @@ describe('App', () => {
       expect(screen.queryByText(/you got/i)).not.toBeInTheDocument()
     })
 
-    it('keeps the result when another section is removed', async () => {
+    it('clears the result when another section is removed, because the segments move', async () => {
       jest.useFakeTimers()
       saveSections([...NAMES, 'Tacos'])
       render(<App />)
@@ -206,7 +206,20 @@ describe('App', () => {
       fireEvent.click(screen.getByRole('button', { name: `Remove ${other}` }))
       fireEvent.click(getContinueButton())
 
-      expect(screen.getByText(/you got/i)).toHaveTextContent(`You got: ${winner}`)
+      expect(screen.queryByText(/you got/i)).not.toBeInTheDocument()
+    })
+
+    it('clears the result when a section is added, because the segments move', async () => {
+      jest.useFakeTimers()
+      openWheelWithThreeSections()
+      await spinToEnd()
+
+      fireEvent.click(screen.getByRole('button', { name: /switch to settings/i }))
+      fireEvent.change(getInput(), { target: { value: 'Tacos' } })
+      fireEvent.submit(getInput().closest('form')!)
+      fireEvent.click(getContinueButton())
+
+      expect(screen.queryByText(/you got/i)).not.toBeInTheDocument()
     })
   })
 })

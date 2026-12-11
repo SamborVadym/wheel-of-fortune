@@ -16,13 +16,4 @@ describe('useWinner', () => {
     act(() => result.current.clearWinner())
     expect(result.current.winner).toBeNull()
   })
-
-  it('clears the winner only when that section is removed', () => {
-    const { result } = renderHook(() => useWinner())
-    act(() => result.current.setWinner(SECTIONS[0]!))
-    act(() => result.current.clearWinnerIfRemoved(SECTIONS[1]!.id))
-    expect(result.current.winner).toEqual(SECTIONS[0])
-    act(() => result.current.clearWinnerIfRemoved(SECTIONS[0]!.id))
-    expect(result.current.winner).toBeNull()
-  })
 })
