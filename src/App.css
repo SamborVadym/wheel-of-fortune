@@ -20,7 +20,8 @@ button {
   cursor: pointer;
 }
 
-button:disabled {
+button:disabled,
+button[aria-disabled='true'] {
   cursor: not-allowed;
   opacity: 0.5;
 }
@@ -157,4 +158,9 @@ button:disabled {
   overflow: hidden;
   clip: rect(0 0 0 0);
   white-space: nowrap;
+}
+
+/* Headings get focus from code after a screen switch; they are not controls, so no focus ring. */
+[tabindex='-1']:focus {
+  outline: none;
 }

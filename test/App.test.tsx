@@ -110,6 +110,19 @@ describe('App', () => {
   })
 
   describe('wheel screen', () => {
+    it('moves focus to the new screen heading when switching screens', () => {
+      saveSections(NAMES)
+      render(<App />)
+      // No focus is moved on first load.
+      expect(document.body).toHaveFocus()
+
+      fireEvent.click(getContinueButton())
+      expect(screen.getByRole('heading', { name: /spin the wheel/i })).toHaveFocus()
+
+      fireEvent.click(screen.getByRole('button', { name: /switch to settings/i }))
+      expect(screen.getByRole('heading', { name: /set up your wheel/i })).toHaveFocus()
+    })
+
     it('shows the wheel after continuing', () => {
       openWheelWithThreeSections()
       expect(screen.getByRole('img', { name: /wheel with 3 sections/i })).toBeInTheDocument()
@@ -120,8 +133,15 @@ describe('App', () => {
       jest.useFakeTimers()
       openWheelWithThreeSections()
 
-      fireEvent.click(screen.getByRole('button', { name: /spin the wheel/i }))
-      expect(screen.getByRole('button', { name: /spinning/i })).toBeDisabled()
+      const spinButton = screen.getByRole('button', { name: /spin the wheel/i })
+      spinButton.focus()
+      fireEvent.click(spinButton)
+      expect(spinButton).toHaveTextContent(/spinning/i)
+      expect(spinButton).toHaveAttribute('aria-disabled', 'true')
+      // The button keeps keyboard focus, and pressing it again mid-spin does nothing.
+      expect(spinButton).toHaveFocus()
+      fireEvent.click(spinButton)
+      expect(spinButton).toHaveTextContent(/spinning/i)
       expect(screen.getByRole('button', { name: /switch to settings/i })).toBeDisabled()
 
       await act(async () => {
@@ -131,6 +151,8 @@ describe('App', () => {
       const winner = within(screen.getByText(/you got/i)).getByRole('strong').textContent
       expect(NAMES).toContain(winner)
       expect(screen.getByRole('button', { name: /switch to settings/i })).toBeEnabled()
+      expect(spinButton).toHaveAttribute('aria-disabled', 'false')
+      expect(spinButton).toHaveFocus()
       expect(screen.getByRole('link', { name: /share on x/i })).toHaveAttribute('rel', 'noopener noreferrer')
     })
 

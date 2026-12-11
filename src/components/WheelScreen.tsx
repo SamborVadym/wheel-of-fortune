@@ -1,8 +1,10 @@
+import type { Ref } from 'react'
 import type { WheelSection } from '../types'
 import { ShareButtons } from './ShareButtons'
 import { Wheel } from './Wheel'
 
 type WheelScreenProps = {
+  headingRef?: Ref<HTMLHeadingElement>
   sections: WheelSection[]
   rotation: number
   spinning: boolean
@@ -11,12 +13,20 @@ type WheelScreenProps = {
   onOpenSettings: () => void
 }
 
-export const WheelScreen = ({ sections, rotation, spinning, winner, onSpin, onOpenSettings }: WheelScreenProps) => {
+export const WheelScreen = ({
+  headingRef,
+  sections,
+  rotation,
+  spinning,
+  winner,
+  onSpin,
+  onOpenSettings,
+}: WheelScreenProps) => {
   const showResult = winner !== null && !spinning
 
   return (
     <main className="screen wheel-screen" aria-labelledby="wheel-title">
-      <h2 id="wheel-title" className="visually-hidden">
+      <h2 id="wheel-title" className="visually-hidden" ref={headingRef} tabIndex={-1}>
         Spin the wheel
       </h2>
 
@@ -26,7 +36,8 @@ export const WheelScreen = ({ sections, rotation, spinning, winner, onSpin, onOp
 
       <Wheel sections={sections} rotation={rotation} />
 
-      <button type="button" className="primary-button" onClick={onSpin} disabled={spinning}>
+      {/* aria-disabled, not disabled: a disabled button loses keyboard focus mid-spin. */}
+      <button type="button" className="primary-button" onClick={onSpin} aria-disabled={spinning}>
         {spinning ? 'Spinning…' : 'Spin the wheel!'}
       </button>
 
