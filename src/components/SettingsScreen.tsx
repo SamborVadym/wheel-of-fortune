@@ -1,9 +1,11 @@
+import type { Ref } from 'react'
 import type { WheelSection } from '../types'
 import { MIN_SECTIONS } from '../utils/sections'
 import { AddSectionForm } from './AddSectionForm'
 import { SectionList } from './SectionList'
 
 type SettingsScreenProps = {
+  headingRef?: Ref<HTMLHeadingElement>
   sections: WheelSection[]
   canContinue: boolean
   onAdd: (name: string) => void
@@ -11,9 +13,18 @@ type SettingsScreenProps = {
   onContinue: () => void
 }
 
-export const SettingsScreen = ({ sections, canContinue, onAdd, onRemove, onContinue }: SettingsScreenProps) => (
+export const SettingsScreen = ({
+  headingRef,
+  sections,
+  canContinue,
+  onAdd,
+  onRemove,
+  onContinue,
+}: SettingsScreenProps) => (
   <main className="screen settings-screen" aria-labelledby="settings-title">
-    <h2 id="settings-title">Set up your wheel</h2>
+    <h2 id="settings-title" ref={headingRef} tabIndex={-1}>
+      Set up your wheel
+    </h2>
     <p id="settings-hint" className="muted">
       Add at least {MIN_SECTIONS} sections to go to the wheel.
     </p>

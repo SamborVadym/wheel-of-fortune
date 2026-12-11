@@ -29,7 +29,7 @@ describe('WheelScreen', () => {
 
   it('disables both buttons while spinning and hides the result', () => {
     renderWheel({ spinning: true, winner: SECTIONS[0]! })
-    expect(screen.getByRole('button', { name: /spinning/i })).toBeDisabled()
+    expect(screen.getByRole('button', { name: /spinning/i })).toHaveAttribute('aria-disabled', 'true')
     expect(screen.getByRole('button', { name: /switch to settings/i })).toBeDisabled()
     expect(screen.queryByText(/you got/i)).not.toBeInTheDocument()
   })
