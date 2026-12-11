@@ -6,6 +6,7 @@ import {
   getSectionColor,
   getWheelLabel,
   prepareCanvas,
+  splitGraphemes,
   truncateToWidth,
   WHEEL_SIZE,
 } from '../../src/utils/wheelCanvas'
@@ -25,6 +26,18 @@ describe('truncateToWidth', () => {
     const result = truncateToWidth(createFakeContext().ctx, 'A very long option', 60)
     expect(result).toBe('A ver…')
     expect(result.length * 10).toBeLessThanOrEqual(60)
+  })
+
+  it('never cuts an emoji in half', () => {
+    // The fake context measures 10px per UTF-16 unit; '🎉' is 2 units, so 40px holds 'ab🎉' but not 'ab🎉…' (50px).
+    const result = truncateToWidth(createFakeContext().ctx, 'ab🎉🎉🎉', 40)
+    expect(result).toBe('ab…')
+  })
+})
+
+describe('splitGraphemes', () => {
+  it('keeps emoji with skin tones and flags as one character', () => {
+    expect(splitGraphemes('a👍🏽🇺🇦')).toEqual(['a', '👍🏽', '🇺🇦'])
   })
 })
 

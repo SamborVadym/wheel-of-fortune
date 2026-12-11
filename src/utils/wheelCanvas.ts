@@ -17,16 +17,24 @@ export const getSectionColor = (index: number, sectionCount: number): string =>
 /** Smaller labels when the segments get narrow. */
 export const getLabelFontSize = (sectionCount: number): number => (sectionCount > 12 ? 13 : 16)
 
-/** Shortens `text` with an ellipsis until it fits into `maxWidth`. */
+const graphemeSegmenter = new Intl.Segmenter(undefined, { granularity: 'grapheme' })
+
+/** Splits text into the characters a person sees, so an emoji like 👍🏽 or 🇺🇦 stays whole. */
+export const splitGraphemes = (text: string): string[] =>
+  Array.from(graphemeSegmenter.segment(text), ({ segment }) => segment)
+
+/** Shortens `text` with an ellipsis until it fits into `maxWidth`, never cutting a character in half. */
 export const truncateToWidth = (
   ctx: Pick<CanvasRenderingContext2D, 'measureText'>,
   text: string,
   maxWidth: number,
 ): string => {
   if (ctx.measureText(text).width <= maxWidth) return text
-  let end = text.length
-  while (end > 1 && ctx.measureText(`${text.slice(0, end)}…`).width > maxWidth) end -= 1
-  return `${text.slice(0, end)}…`
+  const characters = splitGraphemes(text)
+  let end = characters.length
+  const withEllipsis = (count: number): string => `${characters.slice(0, count).join('')}…`
+  while (end > 1 && ctx.measureText(withEllipsis(end)).width > maxWidth) end -= 1
+  return withEllipsis(end)
 }
 
 /** Sizes the canvas buffer for the screen's pixel ratio, so the wheel stays sharp on Retina. */
