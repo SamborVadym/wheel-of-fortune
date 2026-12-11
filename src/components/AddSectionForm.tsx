@@ -1,6 +1,6 @@
-import { useState, type FormEvent } from 'react'
 import type { WheelSection } from '../types'
-import { MAX_NAME_LENGTH, validateSectionName } from '../utils/sections'
+import { useAddSectionForm } from '../hooks/useAddSectionForm'
+import { MAX_NAME_LENGTH } from '../utils/sections'
 
 type AddSectionFormProps = {
   sections: WheelSection[]
@@ -9,22 +9,10 @@ type AddSectionFormProps = {
 }
 
 export const AddSectionForm = ({ sections, disabled, onAdd }: AddSectionFormProps) => {
-  const [value, setValue] = useState('')
-  const [touched, setTouched] = useState(false)
-  const error = validateSectionName(value, sections)
-  const showError = touched && value.trim() !== '' && error !== null
-
-  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
-    event.preventDefault()
-    setTouched(true)
-    if (error) return
-    onAdd(value)
-    setValue('')
-    setTouched(false)
-  }
+  const { value, error, showError, changeValue, submit } = useAddSectionForm(sections, onAdd)
 
   return (
-    <form className="add-form" onSubmit={handleSubmit} noValidate>
+    <form className="add-form" onSubmit={submit} noValidate>
       <label htmlFor="new-section" className="visually-hidden">
         New wheel section
       </label>
@@ -33,10 +21,7 @@ export const AddSectionForm = ({ sections, disabled, onAdd }: AddSectionFormProp
         type="text"
         value={value}
         maxLength={MAX_NAME_LENGTH + 10}
-        onChange={(event) => {
-          setValue(event.target.value)
-          setTouched(true)
-        }}
+        onChange={(event) => changeValue(event.target.value)}
         placeholder="Add new value"
         disabled={disabled}
         aria-invalid={showError}
