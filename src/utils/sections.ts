@@ -25,3 +25,33 @@ export const validateSectionName = (rawName: string, sections: WheelSection[]): 
 /** The wheel can be opened and spun only with at least MIN_SECTIONS sections. */
 export const hasEnoughSections = (sectionCount: number): boolean => sectionCount >= MIN_SECTIONS
 
+
+const isStoredSection = (value: unknown): value is WheelSection =>
+  typeof value === 'object' &&
+  value !== null &&
+  typeof (value as WheelSection).id === 'string' &&
+  typeof (value as WheelSection).name === 'string'
+
+/**
+ * Turns saved data into a list the app can trust. Data in storage can be edited or come from an
+ * older version, so keep only entries that pass the same rules as the form: a non-empty name within
+ * the length limit, no repeated id or name, and at most MAX_SECTIONS entries.
+ */
+export const sanitizeSections = (raw: unknown): WheelSection[] => {
+  if (!Array.isArray(raw)) return []
+  const ids = new Set<string>()
+  const names = new Set<string>()
+  const result: WheelSection[] = []
+  for (const item of raw) {
+    if (result.length >= MAX_SECTIONS) break
+    if (!isStoredSection(item)) continue
+    const name = item.name.trim()
+    const lowerName = name.toLowerCase()
+    if (!name || name.length > MAX_NAME_LENGTH || !item.id) continue
+    if (ids.has(item.id) || names.has(lowerName)) continue
+    ids.add(item.id)
+    names.add(lowerName)
+    result.push({ id: item.id, name })
+  }
+  return result
+}
