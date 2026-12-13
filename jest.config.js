@@ -22,7 +22,7 @@ const config = {
     '\\.(css|less|scss)$': 'identity-obj-proxy',
   },
   restoreMocks: true,
-  collectCoverageFrom: ['src/**/*.{ts,tsx}', '!src/main.tsx', '!src/types.ts'],
+  collectCoverageFrom: ['src/**/*.{ts,tsx}', '!src/main.tsx', '!src/types/**'],
   coverageReporters: ['text', 'lcov'],
   coverageThreshold: {
     global: {

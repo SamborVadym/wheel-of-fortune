@@ -1,21 +1,16 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import type { WheelSection } from '../types'
+import type { WheelSection } from '../types/section'
+import type { SpinFinishHandler, UseSpinResult } from '../types/spin'
 import { easeOutCubic, getSegmentIndexAtPointer, getSpinTarget, randomIndex } from '../utils/wheelMath'
 
 export const SPIN_DURATION_MS = 5000
 const EXTRA_TURNS = 5
 
-type UseSpinResult = {
-  rotation: number
-  spinning: boolean
-  spin: (sections: WheelSection[]) => void
-}
-
 /**
  * Animates the wheel by time, not by frame, so it spins the same on 60 Hz and 120 Hz screens.
  * The winner is picked at random first and the wheel is steered onto it.
  */
-export const useSpin = (onFinish: (winner: WheelSection) => void): UseSpinResult => {
+export const useSpin = (onFinish: SpinFinishHandler): UseSpinResult => {
   const [rotation, setRotation] = useState(0)
   const [spinning, setSpinning] = useState(false)
   const rotationRef = useRef(0)

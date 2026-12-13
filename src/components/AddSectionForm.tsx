@@ -1,11 +1,11 @@
-import type { WheelSection } from '../types'
+import type { AddSectionHandler, WheelSection } from '../types/section'
 import { useAddSectionForm } from '../hooks/useAddSectionForm'
 import { MAX_NAME_LENGTH } from '../utils/sections'
 
 type AddSectionFormProps = {
   sections: WheelSection[]
   disabled: boolean
-  onAdd: (name: string) => void
+  onAdd: AddSectionHandler
 }
 
 export const AddSectionForm = ({ sections, disabled, onAdd }: AddSectionFormProps) => {

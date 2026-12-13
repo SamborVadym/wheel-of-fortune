@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react'
-import type { WheelSection } from '../types'
+import type { WheelSection } from '../types/section'
 import { drawWheel, prepareCanvas } from '../utils/wheelCanvas'
 
 /** Returns a ref for the <canvas> and redraws the wheel whenever the sections or rotation change. */

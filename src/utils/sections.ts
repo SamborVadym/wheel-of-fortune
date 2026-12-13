@@ -1,4 +1,4 @@
-import type { WheelSection } from '../types'
+import type { WheelSection } from '../types/section'
 
 export const MIN_SECTIONS = 3
 export const MAX_SECTIONS = 24
