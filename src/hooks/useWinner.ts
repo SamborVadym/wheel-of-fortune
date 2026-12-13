@@ -1,9 +1,9 @@
 import { useCallback, useState } from 'react'
-import type { WheelSection } from '../types'
+import type { Winner } from '../types/section'
 
 /** The last spin result. */
 export const useWinner = () => {
-  const [winner, setWinner] = useState<WheelSection | null>(null)
+  const [winner, setWinner] = useState<Winner>(null)
 
   const clearWinner = useCallback(() => setWinner(null), [])
 

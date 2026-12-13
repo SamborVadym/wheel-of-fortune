@@ -1,14 +1,14 @@
-import type { Ref } from 'react'
-import type { WheelSection } from '../types'
+import type { ScreenHeadingRef } from '../types/screen'
+import type { WheelSection, Winner } from '../types/section'
 import { ShareButtons } from './ShareButtons'
 import { Wheel } from './Wheel'
 
 type WheelScreenProps = {
-  headingRef?: Ref<HTMLHeadingElement>
+  headingRef?: ScreenHeadingRef
   sections: WheelSection[]
   rotation: number
   spinning: boolean
-  winner: WheelSection | null
+  winner: Winner
   onSpin: () => void
   onOpenSettings: () => void
 }

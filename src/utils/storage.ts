@@ -1,4 +1,4 @@
-import type { WheelSection } from '../types'
+import type { WheelSection } from '../types/section'
 import { sanitizeSections } from './sections'
 
 const STORAGE_KEY = 'wheel-of-fortune.sections'

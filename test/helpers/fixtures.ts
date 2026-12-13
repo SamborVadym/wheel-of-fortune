@@ -1,4 +1,4 @@
-import type { WheelSection } from '../../src/types'
+import type { WheelSection } from '../../src/types/section'
 
 export const SECTIONS: WheelSection[] = [
   { id: '1', name: 'Tea' },

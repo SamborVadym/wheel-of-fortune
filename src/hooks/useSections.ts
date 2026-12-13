@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import type { WheelSection } from '../types'
+import type { WheelSection } from '../types/section'
 import { createSection } from '../utils/sections'
 import { loadSections, saveSections } from '../utils/storage'
 

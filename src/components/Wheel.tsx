@@ -1,4 +1,4 @@
-import type { WheelSection } from '../types'
+import type { WheelSection } from '../types/section'
 import { useWheelCanvas } from '../hooks/useWheelCanvas'
 import { getWheelLabel, WHEEL_SIZE } from '../utils/wheelCanvas'
 

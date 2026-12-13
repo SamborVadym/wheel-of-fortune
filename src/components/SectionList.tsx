@@ -1,9 +1,9 @@
-import type { WheelSection } from '../types'
+import type { RemoveSectionHandler, WheelSection } from '../types/section'
 
 type SectionListProps = {
   sections: WheelSection[]
   disabled: boolean
-  onRemove: (id: string) => void
+  onRemove: RemoveSectionHandler
 }
 
 export const SectionList = ({ sections, disabled, onRemove }: SectionListProps) => {

@@ -1,7 +1,7 @@
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, it, jest } from '@jest/globals'
-import type { WheelSection } from '../../src/types'
+import type { WheelSection } from '../../src/types/section'
 import { WheelScreen } from '../../src/components/WheelScreen'
 import { SECTIONS } from '../helpers/fixtures'
 

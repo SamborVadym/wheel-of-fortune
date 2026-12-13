@@ -1,3 +1,5 @@
+import type { SpinTargetOptions } from '../types/spin'
+
 export const FULL_TURN = 2 * Math.PI
 
 /** Brings any angle into the range [0, 2π). */
@@ -17,15 +19,6 @@ export const getSegmentIndexAtPointer = (rotation: number, segmentCount: number)
 
 /** Fast start, slow stop. `progress` is in [0, 1]. */
 export const easeOutCubic = (progress: number): number => 1 - (1 - progress) ** 3
-
-type SpinTargetOptions = {
-  currentRotation: number
-  segmentCount: number
-  winnerIndex: number
-  /** Where inside the winning segment the pointer stops, 0..1. Kept away from the edges. */
-  offsetInSegment: number
-  extraTurns: number
-}
 
 /** Final rotation that leaves the pointer inside `winnerIndex`, always moving forward. */
 export const getSpinTarget = ({

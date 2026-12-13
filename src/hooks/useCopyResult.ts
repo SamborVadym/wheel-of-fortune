@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react'
-
-export type CopyState = 'idle' | 'copied' | 'failed'
+import type { CopyState } from '../types/share'
 
 const FEEDBACK_MS = 2000
 

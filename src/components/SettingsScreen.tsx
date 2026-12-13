@@ -1,15 +1,15 @@
-import type { Ref } from 'react'
-import type { WheelSection } from '../types'
+import type { ScreenHeadingRef } from '../types/screen'
+import type { AddSectionHandler, RemoveSectionHandler, WheelSection } from '../types/section'
 import { MIN_SECTIONS } from '../utils/sections'
 import { AddSectionForm } from './AddSectionForm'
 import { SectionList } from './SectionList'
 
 type SettingsScreenProps = {
-  headingRef?: Ref<HTMLHeadingElement>
+  headingRef?: ScreenHeadingRef
   sections: WheelSection[]
   canContinue: boolean
-  onAdd: (name: string) => void
-  onRemove: (id: string) => void
+  onAdd: AddSectionHandler
+  onRemove: RemoveSectionHandler
   onContinue: () => void
 }
 

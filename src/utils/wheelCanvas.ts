@@ -1,4 +1,4 @@
-import type { WheelSection } from '../types'
+import type { WheelSection } from '../types/section'
 import { getSegmentAngle } from './wheelMath'
 
 export const WHEEL_SIZE = 400

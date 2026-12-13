@@ -1,9 +1,9 @@
 import { useState, type FormEvent } from 'react'
-import type { WheelSection } from '../types'
+import type { AddSectionHandler, WheelSection } from '../types/section'
 import { validateSectionName } from '../utils/sections'
 
 /** State and handlers of the "add a section" form. */
-export const useAddSectionForm = (sections: WheelSection[], onAdd: (name: string) => void) => {
+export const useAddSectionForm = (sections: WheelSection[], onAdd: AddSectionHandler) => {
   const [value, setValue] = useState('')
   const [touched, setTouched] = useState(false)
   const error = validateSectionName(value, sections)

@@ -1,6 +1,5 @@
 import { useState } from 'react'
-
-export type Screen = 'settings' | 'wheel'
+import type { Screen } from '../types/screen'
 
 /**
  * Two-step flow: the user starts on the settings screen and can open the wheel
